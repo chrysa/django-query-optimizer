@@ -16,7 +16,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
 
-RUN uv lock --check && uv sync --locked --no-dev
+RUN uv lock --check && uv sync --locked --no-dev --no-build
 
 # ── Stage 2: test — run the full test suite ───────────────────────────────────
 FROM deps AS test
@@ -36,7 +36,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN uv sync --locked --extra dev --extra postgres --extra drf
+RUN uv sync --locked --extra dev --extra postgres --extra drf --no-build
 
 # Compatibility matrix only (`make docker-test-matrix`): when DJANGO_VERSION is set,
 # that Django minor is layered over the locked environment at run time (uv --with).
@@ -68,7 +68,7 @@ ENV UV_LINK_MODE=copy \
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
-RUN uv sync --locked --no-dev --no-editable
+RUN uv sync --locked --no-dev --no-editable --no-build
 
 FROM python:3.14-slim AS production
 
@@ -98,6 +98,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY tests/ ./tests/
 
 # Editable install with the full dev/test/lint toolchain, from uv.lock.
-RUN uv sync --locked --extra dev --extra postgres --extra drf
+RUN uv sync --locked --extra dev --extra postgres --extra drf --no-build
+
+# Run as non-root user.
+RUN useradd --create-home appuser && chown -R appuser:appuser /app
+USER appuser
 
 CMD ["uv", "run", "--locked", "--no-sync", "pytest", "tests/", "-v"]
