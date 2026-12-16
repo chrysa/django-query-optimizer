@@ -8,6 +8,7 @@ exercises a built wheel and cannot catch this — hence this dedicated build-and
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -28,24 +29,28 @@ REQUIRED_ARCNAMES = [
 def built_wheel(tmp_path_factory: pytest.TempPathFactory) -> zipfile.ZipFile:
     """Build a wheel from the project root and return it opened as a zip archive.
 
-    Uses ``--no-build-isolation`` so the already-installed setuptools/wheel are used
-    (no network), matching the offline Docker test image.
+    Uses ``uv build --no-build-isolation`` so the setuptools/wheel locked in the dev
+    environment are used (no network), matching the offline Docker test image.
     """
     if not (PROJECT_ROOT / "pyproject.toml").exists():
         pytest.skip(f"project root not found at {PROJECT_ROOT}")
 
+    uv = shutil.which("uv")
+    if uv is None:
+        pytest.skip("uv not found on PATH (UV-STANDARD: the dev toolchain is uv)")
+
     out_dir = tmp_path_factory.mktemp("wheel")
     result = subprocess.run(  # noqa: S603 - fixed argv, no shell
         [
-            sys.executable,
-            "-m",
-            "pip",
-            "wheel",
-            str(PROJECT_ROOT),
-            "--no-deps",
+            uv,
+            "build",
+            "--wheel",
             "--no-build-isolation",
-            "--wheel-dir",
+            "--python",
+            sys.executable,
+            "--out-dir",
             str(out_dir),
+            str(PROJECT_ROOT),
         ],
         capture_output=True,
         text=True,

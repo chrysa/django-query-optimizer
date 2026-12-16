@@ -53,6 +53,9 @@ dev = [
     "django-stubs>=5.0",
     "djangorestframework-stubs>=3.14",
     "factory-boy>=3.3",
+    # Build backend, for the offline wheel test (uv build --no-build-isolation).
+    "setuptools>=70",
+    "wheel",
 ]
 
 [project.entry-points."pytest11"]

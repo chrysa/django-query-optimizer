@@ -1,20 +1,22 @@
 # ── Stage 1: deps — install production dependencies ───────────────────────────
 # Overridable for the local compatibility matrix (`make docker-test-matrix`);
 # defaults keep CI parity (latest Python, latest Django).
+# uv native: every install comes from the committed uv.lock (UV-STANDARD).
 ARG PYTHON_VERSION=3.14
-FROM python:${PYTHON_VERSION}-slim AS deps
+FROM ghcr.io/astral-sh/uv:0.13.15-python${PYTHON_VERSION}-trixie-slim AS deps
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_PYTHON_DOWNLOADS=never
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir --upgrade pip setuptools>=70 wheel
-
-COPY pyproject.toml README.md ./
+COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
 
-RUN pip install --no-cache-dir .
+RUN uv lock --check && uv sync --locked --no-dev
 
 # ── Stage 2: test — run the full test suite ───────────────────────────────────
 FROM deps AS test
@@ -34,11 +36,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir -e ".[dev,postgres,drf]"
+RUN uv sync --locked --extra dev --extra postgres --extra drf
 
-# Pin a specific Django minor (e.g. 5.2) when DJANGO_VERSION is set.
+# Compatibility matrix only (`make docker-test-matrix`): when DJANGO_VERSION is set,
+# that Django minor is layered over the locked environment at run time (uv --with).
+# Default CI runs (DJANGO_VERSION empty) use the lock as is.
 ARG DJANGO_VERSION=
-RUN if [ -n "$DJANGO_VERSION" ]; then pip install --no-cache-dir "django==${DJANGO_VERSION}.*"; fi
+ENV DJANGO_PIN=${DJANGO_VERSION:+django==${DJANGO_VERSION}.*} \
+    PATH="/app/.venv/bin:${PATH}"
 
 COPY tests/ ./tests/
 
@@ -46,14 +51,25 @@ COPY tests/ ./tests/
 # updated at test time by the non-root process compose runs us as.
 RUN chown -R "${APP_UID}:${APP_GID}" /app
 
-CMD ["sh", "-c", "coverage run -m pytest && coverage xml && coverage report --fail-under=85"]
+CMD ["sh", "-c", "uv run --locked --no-sync ${DJANGO_PIN:+--with \"$DJANGO_PIN\"} sh -c 'coverage run -m pytest && coverage xml && coverage report --fail-under=85'"]
 
 # ── Stage 3: lint — ruff + mypy quality checks ────────────────────────────────
 FROM test AS lint
 
-CMD ["sh", "-c", "ruff check src/django_query_optimizer && mypy src/django_query_optimizer"]
+CMD ["sh", "-c", "uv run --locked --no-sync ruff check src/django_query_optimizer && uv run --locked --no-sync mypy src/django_query_optimizer"]
 
 # ── Stage 4: production — minimal library image ───────────────────────────────
+# The locked, non-editable runtime environment is built with uv, then copied into
+# a plain Python image (no uv, no build tooling at runtime).
+FROM ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim AS production-build
+ENV UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_PYTHON_DOWNLOADS=never
+WORKDIR /app
+COPY pyproject.toml uv.lock README.md ./
+COPY src/ ./src/
+RUN uv sync --locked --no-dev --no-editable
+
 FROM python:3.14-slim AS production
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -63,11 +79,8 @@ WORKDIR /app
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
 
-RUN pip install --no-cache-dir --upgrade pip setuptools>=70 wheel
-
-COPY pyproject.toml README.md ./
-COPY src/ ./src/
-RUN pip install --no-cache-dir .
+COPY --from=production-build /app/.venv /app/.venv
+ENV PATH="/app/.venv/bin:${PATH}"
 
 USER appuser
 
@@ -76,17 +89,15 @@ USER appuser
 
 CMD ["python", "-c", "import django_query_optimizer; print(django_query_optimizer.__version__)"]
 
-# ── Stage 5: dev — production image + test/lint/debug tooling ──────────────────
-FROM production AS dev
-
-USER root
+# ── Stage 5: dev — locked dev environment + test/lint/debug tooling ────────────
+FROM deps AS dev
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
 COPY tests/ ./tests/
 
-# Editable install with the full dev/test/lint toolchain on top of production.
-RUN pip install --no-cache-dir -e ".[dev,postgres,drf]"
+# Editable install with the full dev/test/lint toolchain, from uv.lock.
+RUN uv sync --locked --extra dev --extra postgres --extra drf
 
-CMD ["sh", "-c", "pytest tests/ -v"]
+CMD ["uv", "run", "--locked", "--no-sync", "pytest", "tests/", "-v"]
