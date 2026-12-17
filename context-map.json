@@ -22,7 +22,9 @@
       "pytest-cov",
       "pytest-django",
       "pytest-mock",
-      "ruff"
+      "ruff",
+      "setuptools",
+      "wheel"
     ]
   },
   "depends_on_shared_standards": true,
@@ -31,9 +33,9 @@
   "key_directories": [
     ".claude",
     ".github",
-    ".vscode",
     "docs",
     "examples",
+    "graphify-out",
     "legal",
     "scripts",
     "src",
