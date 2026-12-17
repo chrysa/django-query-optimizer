@@ -27,6 +27,26 @@ Intelligent ORM analysis and optimization platform for Django
     README.md
     ape-transform-v2.md
     ape_hook.py
+  commands/
+    adr-new.md
+    commit.md
+    custom-init.md
+    help-commands.md
+    issue.md
+    reviewpr.md
+    test.md
+    wf-bugfix.md
+    wf-decision.md
+    wf-feature.md
+    wf-fleet-sweep.md
+    wf-issue.md
+    wf-pr-review.md
+    wf-release-lib.md
+  hookify.block-dangerous-rm.local.md
+  hookify.block-env-edits.local.md
+  hookify.block-lockfile-edits.local.md
+  hookify.warn-french-in-files.local.md
+  hookify.warn-host-test-lint.local.md
   hooks/
     check-no-env-files.cjs
     circuit-breaker.cjs
@@ -34,15 +54,20 @@ Intelligent ORM analysis and optimization platform for Django
     format.py
     frustration-detection.cjs
     graphify-auto-update.cjs
+    pre-compact.sh
+    read_guard.py
     secret-scanner.cjs
+    session-context.sh
     verifiable-thresholds.cjs
   memory/
     decisions.md
     known-issues.md
     progress.md
+    session.md
   rules/
     folder-readme.md
   settings.json
+  settings.local.json
   skills/
     accessibility/
       SKILL.md
@@ -60,6 +85,8 @@ Intelligent ORM analysis and optimization platform for Django
       reviewers/
       scripts/
     clean-architecture/
+      SKILL.md
+    cli/
       SKILL.md
     commit/
       SKILL.md
@@ -92,6 +119,12 @@ Intelligent ORM analysis and optimization platform for Django
       SKILL.md
     issue/
       SKILL.md
+    plan-execute/
+      SKILL.md
+    plan-start/
+      SKILL.md
+    plan-validate/
+      SKILL.md
     plan/
       SKILL.md
     review-changes/
@@ -115,6 +148,13 @@ Intelligent ORM analysis and optimization platform for Django
     verification-loop/
       SKILL.md
   thresholds.json
+  workflows/
+    README.md
+    bugfix.js
+    feature.js
+    fleet-sweep.js
+    pr-review.js
+.coverage
 .dockerignore
 .editorconfig
 .env.example
@@ -150,8 +190,6 @@ Intelligent ORM analysis and optimization platform for Django
 .gitignore
 .mcp.json
 .pre-commit-config.yaml
-.vscode/
-  extensions.json
 AGENTS.md
 ARCHITECTURE.md
 CHANGELOG.md
@@ -165,12 +203,14 @@ LICENSE
 Makefile
 README.md
 cliff.toml
+coverage.xml
 docker-compose.yml
 docs/
   adr/
     ADR-0001-execute-wrapper-collection.md
     README.md
   reference/
+    ci-troubleshooting.md
     github-inspiration.md
 examples/
   demo/
@@ -191,6 +231,201 @@ examples/
     pytest.ini
     tests/
       test_query_budget.py
+graphify
+graphify-out/
+  .graphify_labels.json
+  .graphify_root
+  GRAPH_REPORT.md
+  architecture.html
+  architecture.json
+  cache/
+    ast/
+      00b1e550ebf7ac78e8876e724dba1620975ba5f628ef51ae7cb0be78cb42950a.json
+      012e0b8902ffc68adbae4f23f54cfed0e69e13ea222b94a9ae1b102644309b3b.json
+      01551f8d71cedcc188c0b9e2be5379e62b6de1114db18d93fc0aa91047d0134f.json
+      02f26765476ed30e5e41d8c6611a01b10a89b4595789f1887315bad9c5bece40.json
+      04901fc305de34e4db6bc0c73abfc30ba19930e9d84f975f4a25d28a84485419.json
+      06722a2ef73b35fd7bf81cc173b737edb8c2e786c205354ef88f3cdb28b566f5.json
+      084cba6a4190c4814b546de0e5b1824d720e19ac20e827663680e6ad21b488fe.json
+      0a1f8159d4e0029d65bb65a309d522972e838ec5ee989455347d330a216077e9.json
+      0b56935c099b7c7041a594a5ccdaf0d8c1e0ecc6c4827ce40a76cbfce00cb959.json
+      0ba60fa112076576e8a2831252c7cbd30d5f8af4b93c3038c05db048c6fc347f.json
+      0f03ac42033d1c75924238d1993ece3a76b0a7a0483f91c4cf20fa0ccf84b46c.json
+      0f1fe125a0d7b142e475e136fd3e347c688df0c271cf3cfc8d756e8af7a7c243.json
+      11ea4bb864d3a595578c03252c66d15f4d986b3b612b2ec8d7e29df9de3fb0d5.json
+      12f326612e75741d5bf4ee804b926d34efd60f10d111241ebef55f2a8b2da0e8.json
+      12ff951768ef79ec15ad5582710bbd1a988083bdd44293aae1be322bac8adb1a.json
+      131d0069430f2e14fa98d4f8b8d26c13013510ef5cd6106daf22ddb15ca3496d.json
+      138166fae92ba9a1f87b32a0f772a197303c9d6e27aa32f3412f0352ac8180e2.json
+      14d612ba1de4a3951c12b4f59c7684474d36171a04a4f5d509039d78044434bc.json
+      176f25a4d15dbbe2000f2155fbd9a42974d5c397ee88bfe7cb7fad6ab487e077.json
+      18598023d737517538ab950cf27dd2a7d2185896030800743df3b6ed91a373f5.json
+      1864726cc4c56db86bd5e61188c5c6877f5a9fd2a781ab0bc2109ee457223d37.json
+      1893e45aa23aa9906e0cfac36431be3b62d4bc8f6fe2333568c5510d85704b1f.json
+      1b3272137fb40bbf04461b7322d58aca4d64424dafe58cdbc75545015fa64b8e.json
+      1d841d51ab7c420d53b82235ba72435116eec2e27f5defc0d4a368462723c8d4.json
+      1f16c453a76cf0ae54cbdc9fdbe9178e103ce9571bf4ea7ae4c983d05e1e847e.json
+      1f24d8e27d4fadf13f22cc5f8fbcc560452c51adcb4840e8935bfaef36ef2ce5.json
+      20d4271131430b04d2dacb2f588df482135a77c0e452c0226a92c985c1300624.json
+      20e807461738976f946b23844d5940f6b120b3a351af97301c0335fa35c3f2e1.json
+      20f4ea812385baefe1d12309bcfefdd0e8b5873380a05861ad5199d873793479.json
+      229d71f61fef2eab7f353c78c1715c494e5ee0dd9623bf3c4823737740147417.json
+      22aa2951c3732230bc10341da2ace15a1539d11302465f8ad3c15ef9da46856d.json
+      2896ab969f76f48227ad64c280f8d4935f6f1db1359c48528ac3ce9f2b6e78b5.json
+      2b8ada2ce191af2ed7bc926203e563302fb3f7055779f294e8c1e98b07f28977.json
+      303b18bc65f1b07176640884514837180168ae134c7e1b320ff0e47a5283da90.json
+      3398a49b5d73e0976fa41540c6d86c0e18a24abd40294bf8a0f9256e9600b69e.json
+      3432ad13609e7bd9b511514037edcf0aa87171e4a22039bdb34fc3b134eb45ad.json
+      35aaf14c40eb9ee9c468bb96e63b676d193b41fbc5391bfeca97397619196508.json
+      3715c4f731e1e20c81c135171b973c018592485afc49c99e814f8741404a17f2.json
+      3c0d809e93b0118c2aadf2b3b178253d61f62f64a8ee8c2b3cd71149a4822a72.json
+      3d0daf5d26c9c2e262c9c6bad9db81d14e88f87a91b00585fb6d58394dcb160f.json
+      3ef07094e4b4792efde07f4cf6a23f2a0b0093bd4c447f3682893602f2c7220b.json
+      420fafb296c2e34a44c4a161cf151543ff0a47e98cf91e130243e7fc6c4c4279.json
+      473a685086e5e3b80e2fcc6378ded424305b3047dc360b9f68d64ae49fa7d193.json
+      4926799103c32c29d4b6e094c3344f98fe2bda05555e18ecc74c365f443141c8.json
+      49954e09790cd7e3ffe1acc994104a537ab1092d9a154ce267c208f80fc1cc44.json
+      4a60bd21c4b36e52c278283441b37b8024932243fbc2a7d498816bd6a75a795a.json
+      4c1fa08588d0df4d19324a4d6c7a6450b0dfbdfcd5baf7250a3ce5645730dedb.json
+      4eb28dbac7d57ea9570f1f986ca97cc07ef1a4146a78cc51a758cec5f5917037.json
+      4fffbf875c6c5e160ca2d81d1a3289c3dd4d1a46fdfdee4ad53a968a47cabab1.json
+      50d75cbfecf2ed281f999457a4ac9d978231e79656a445c70a0a14c0e4809c1f.json
+      51c21892b619436f1a8469b17166b5de755c91f98fbefd6dc32f842ec771057c.json
+      51c6667ba31bc7bab34115bd657b225de4a100ced8cd4f237c6a752bb5d2d08a.json
+      52c892416f085bc012fa9b0cb4315fb0076d742848094f7cda153f2499c3a390.json
+      54fdd361cfb58392cbd76b6666d2228601fe19d4c389fb593715221e2e897e73.json
+      55f2964654a350934a133273ac2f1677a9cbeafc75f8bf92ea4c093deabb0dc8.json
+      5693a53bc871f8db621aa31bf58c493c83d39373eebc4695956600a5b943fba7.json
+      57130797a652e07f53379fa70a8c56d73979cfa1cf4ec94a0b77abcf596f60fd.json
+      59ba61b7a65c303cc5a0a221d7a53f75345f1de6a9ef43e566ba1a3afd3a4ca5.json
+      59c4fb58c193608048f21dca5a0abd4d4e2d626658a8cfa065a70ed47c5b23bb.json
+      5c365017109cd926c42f30eeaa4806c1d84d453384a622adaf64b04fd6930b47.json
+      611ab0452cc4f8a2b2631930cb39766e0cf7931a64596e9f8054e75d1d23ae7b.json
+      61398718a5edfb6d5b0fdf1a9f19ec78dd0484655939bf87c8ba3b44ac65ff37.json
+      61fb25532d4e151656846c3221b7c88f1b74a9a0ef327ba8d5dec22a9b1890b3.json
+      633604d4a839c7c2ccffc6603cbba1afad7b98338bd6384d34c9008e234d6354.json
+      633799295941b97305f43617ab31323d002d9de66a6fca30bcea7ab79638cc10.json
+      655f922e50406c5b20d492d256346aea5eb4f7b14d88bbbc5418ecafdc250b37.json
+      6618c3129e17d232630f3c16e8204244292a111e3f42bf3c4a3c7bc52a0f1817.json
+      66872040ab2eef8bd3b70f3730402ec30c5a5e03fc413668e48b288c93755446.json
+      68cbe605fcce009337b981007dc08ac4e6f6285a5ed938313e3716ff6238c4d4.json
+      6b5a796ad1fdcd4ad4c9cc8bb5012e635e3488ea68d3e7d8773148363d0bb999.json
+      6b82c4bd2298023ed3ad6a989fb2b91bbf15b0c18bf6c5d364bd20fb3812706d.json
+      6e2965df6563e656c7388f4d52d472e404ff431028d487c1e72e65af5e698f53.json
+      6ed0ce89eb9547c367e1fccdb2ee5299e35a88e15fa5c9c3206b6baf9649c014.json
+      6efe1ddef73ea566f081149f5afa4ef64becf91da3894ca430f62ecea62627da.json
+      6f22675bbf3f7749afb56ad5a1a06c1c70cfce5098e1fbe6706e42ca202a5042.json
+      704bd3ceee8867c42d1998457920a88514be5f6b14c93f2a802ecb98813924a8.json
+      735168c204744d9a72e8813acbc2b77c61b283a3f110218db78bc1d4121602da.json
+      7359d1d076d7ace1bc86cbcee3153cc8f2624528414396136357001417401da9.json
+      758248df7313a1419be844c15961aa5df02907566ed90f5d8f780dab80327596.json
+      75f44802ad9e2753ddd3713af79515f75cd0ad3e0bd72e36acb0160a5e8a89dd.json
+      788785ee070a4fdf32ea2e1f1af32bf0ba7a9baf39dde51b8362303072c6a44d.json
+      7907b476a1c1718c4cf4c5913313ab2dc83e87a4ac49d6eb61a45edf621f1229.json
+      79685d0cdf263b0899d4337dd4dc61e9ae5e2957b687301feabb47b75c9282da.json
+      7a095a4d946f792e6437c675ed762923b56e1a5ffb11c884ade48d56feb61e7e.json
+      7afe6accde8bb43f00a2ed906a4d107cde9983f1f1a3b1a925fd0851a2bfa8c2.json
+      7d8463aad00ff7df79e8580be9d5baab09e71dd96272eab2ccddc9af2a62b62e.json
+      7ec7ba6442f311acc06172ea2764b1dbe00d4bb7f7187f132c9acd8041e65b45.json
+      854c9b8b68a6baa8785e8f1863e5da0ccb58a56d1a1416da128926e0e7caf930.json
+      8591e949315f98dd489ee58d86b43af0dcc9c2080f324ea256d0597bfa1fc5d3.json
+      86a110b365fa77d0e010eff07f0e212855da3f5ea232c9e1384d9ee1fb927ef3.json
+      87536e5f7eac9b1559881dce1dae64f5bd74f8fcb3f8e38eaa4dfd7d5122a1d5.json
+      90fac303d47102f6e42030dfa1f2307d4e9b6d67f66cdf0f88edcb14602d0070.json
+      928888bf70706c6b71eb4cd456d7dec658e2cb2e7c5c69ca4d1a804d650d1f1b.json
+      92e9d8193e64e11e3f5b01d4ba14bdc047acaaee6de07535f670172e6753b537.json
+      931a999e278000bcd5b564e1e2262254ed6ec763fc073fa4de888f3ac93763f6.json
+      95de749569b80071274d0dcd1cd3840f1d166c11d97fc44ef17066c3824e9c56.json
+      9766508e5a013c3d3cbb2602719391199e90af5720c9782a77ca71565aa346b1.json
+      98462e15ff7d3128951f3a3e683858a935f1c3cc55881c9cc81ca990fee05774.json
+      9875d67eb6bebf5ddbfbdc1035fb91c58f0195c36536b62142c87a7524032abd.json
+      989f3835c32f69eaced4486681917cc4c67302ef20e3570c07911496e1ec3a1e.json
+      98ba0fdf000a2f32a4f1a046d443a3f1d114254cf3e8e66c506905710d547a9e.json
+      994d201a8088ce946380faad061ad2c5e35872b4ec4d85f77402cdf76b0a8641.json
+      99a9fe702db048c44d966ded0d45782f76f89a9cd9694463dc54be5c6b688bba.json
+      9a26c96630af0fe7f2ad1f14151d0f0855af4b0763f70a317133cf9718c1564d.json
+      9b6ba0e70aca69a0d23412d5744ebd82cefb3829394fc5bf220b160ebf2ce48c.json
+      9cc07362693fa9881a988a92d1ba31467ef859ac90f1ca3858457f3f7fe8b5ff.json
+      9cf54d0f9ffad27a4d2386c1fb8be478604599eef8b541e43b82e75c310073d8.json
+      9d7662b3c85064e79911a33cde97cd19b749a61af5312e2b713a19b62b4815df.json
+      9ef6286e3ca4583a3a51744eefa08b783f2c395202362905d7341a5ad48cb8af.json
+      9f2efa0a3f3397fbdeb020d7867265f20a77a4a2f8a124751f18454ce9d05853.json
+      a0865bc383b83bbaa145ae4bf14cbcabe73fae5a0b28d184348e3ffc46a3bd9b.json
+      a2a01de170224bb451164b7ceabb338ecf550d04bbd61831372729234a2074a2.json
+      a50ae1ae80d21dfc7d038baa269267017e44537bcad8b9ac64ebaf81bc314e5e.json
+      a563de4a801c3afb70048e8b685e15c1bb1bd2b170f9bfcab2c7cee03036a6ee.json
+      a5ba2369bce95a5bd172bb87c597a9b5a93f4daabad5f494e4eaa664c2c51d95.json
+      a5ddd14c6a5f572f668672e3591872440e3c94a992fe3be4371cfb7656c3b114.json
+      a6f3f6d7fe71adb3c3e7ca6a2a76101ac0ee5f6a0cf3120f53b3c4c388a58ab5.json
+      a93a0d328276ccf9e9a6ed3f1a5bd5bdff8b34cfa67017179fc0fb7e59aef1d5.json
+      ace9f0cf1034a166dcd3a77c2554d942edbffabd473d65e348005b6b0c8a45fb.json
+      acff792c552c481a9c6506733453924a6354cca2faf86ae68755e44c9a0b1cbf.json
+      ad3d88ccf0d4d51431c7f3ab490502e01bf9db88803b46d0c3e6f62ff724e244.json
+      ad65f6ace7ceb48939c98e274c072f9c4b37bed9ae4d87a2bb9043365b15c277.json
+      ad8e1898950888d1eb7d093f416b1083506afb9dbf078d7dd3770a1e3e521735.json
+      ae2ceaaa5986a7660dfa0af288194a99cf65649c2eddbc00c4d8477dc65ea9a5.json
+      ae3ca0e5c8cb477f11032db564f5c33b23850fc003b5543c0b9d23c80ed46be3.json
+      af38ea2b67e3df510caf5f0a7b091994253622d17a66c341663bff6b7ff9410c.json
+      b1c61213c90e694d16682005ad7b8cf83148ca82dad22c1c14167795814114f9.json
+      b309331ccb5ca99421f5e9f75d27007caf2cb4fb1e974e0a7b070473cfe5e0ec.json
+      b3b64c9eeb8e7a94084b873708f36c7231ecb95ba7063a3e63c39b09bda78530.json
+      b3d303b7726e81ef6beb1e72f742c901ece17576083ec7395857e25c84295f8a.json
+      bac629e813ca30c8c21d7a6d59001d184f09e00e11914e8c70e0cfbfef4c0e64.json
+      bc1de8cebad1d1b1cd0fb035f1b1c067c49a9891c76f1306264a39ac775b1140.json
+      bd5216908ca574a2437ce349eddaa680ac79e8b9b191a8b31e16b0d6ef0514ca.json
+      c00c87ca277d8e45e0b83b99b2753f91a0ad7653fb744f1736c1b461d98a8642.json
+      c1b8398f136269260caaf9db2c968ae2d058d9a0f305dbfa799b5e49bd520f7f.json
+      c47df35bdaf8e472acf2f631564a4e3ca9ca138c5cff89fcc19a94942bcbd6e1.json
+      c57e78be1b58a667bde8c08e831d7745de20b95e4ffe6024537bc27a55fa66e9.json
+      c8321196ebdeaf37b48f997f15d92b1cd51600bdc5baa824a6ecba30969b79c7.json
+      c9831ee94b63e288accbe60d9531a7dcee723d8a76c2acf6350b044393513656.json
+      c993e1e29518201a6242a9116581b6b82bfd71aa4102c8c32e28b48a8e9c5eb4.json
+      c9c556465f1c3a8a14cec7ecdf05dfe22369470857b275189b77e01a24539aa6.json
+      cc4ccac176c99653bd99200926dbb5b5ca365a0e65e57748dc91f8ff6a48c207.json
+      cc9bbd8693b6ee672bdc1bfb811e05950d91b59e70a8c9d7980bf8a9b779e622.json
+      cebd521ed09e0b23f22cb9d3a169fcfec045d229f240da7fb42b8732a9d3a96d.json
+      d151ada2b707e3be7bc3a245e4656c5bf8e4b645039ba53993bc820eb24c6711.json
+      d1c86aee55a2b8d42a29965d304773b70577cb96208039ffa34a07c3f49e2af2.json
+      d1c89fcb5f22a41ab87e6eb396ce7362e0c77d093541a88c235ccb5640a29fd0.json
+      d433cee716f6ed9e733df11aaee3a33aaf083b5548875a23536dd51684bd4bea.json
+      d5844bf9bb77fd77272865c5db4c44bab301965f4e735d6e7990cc686b607200.json
+      d5c0a47cc591116a8bcf93bb7725cc0029761e81ed5f9c41ecb214f7dd3fd0e8.json
+      d90ddfea399e4af1fffa5b17665d7b368f14850c1e47ead6cdc19134b62eb051.json
+      d922371e79343771b6be969c5474d9671ab30e230f88b495250e0505ae5af63a.json
+      dc51d27719de1f2a3e70e09b332560af67a7413fb135dc03fc111df9fc570642.json
+      dce55ce2b9da5f76b154239fb6ca312164ad934126547ca6e6b3e4291233a541.json
+      df7218864c4a6fd61e94791953a3c254779f017886e3a28d0f76490bdd7156c3.json
+      e1592cd9b0cb8964a8b88cb21b8c988bbc4827dc52b696566766c4f2e1c936df.json
+      e654bacc26cafd1903d858721997249ae3707178baaa414fc6a23052acaa680f.json
+      e8a085352ac031e2916a88da06a9477f7560d505703dad4ed7f6f7304d9a96c2.json
+      e8ae6ee8016e3a0b1e3ed7d27c2f81c30924f87222f1924279ee0fd29c2b4123.json
+      e971d22ede12d0b0e4f2831e4514210d25c679d275cbd36b3c1730177cdc24d4.json
+      ea551c94220b6e6c3a00e270b58194757e1e4234d4050cbcb8e60a0441bc7830.json
+      ebb79318ada761df4a3d4f3c5d4df82bc2d0f67ee72afe64ad796521e37a4621.json
+      ec6088a41a65262db2fbf00680b2ac25703a1ad9ae35ebeec0e804b4258bf22a.json
+      eed10045c442333b480c9a107f566d766d7c2fc5aaffd19f867b4b21aa3d7fd5.json
+      eed74c1a99b5cfe09b73c850dd7fb27be881b3d85c3b1106d80d7e9b500469bc.json
+      ef173f15a85b151f2da92cbd0d58505495b997ecfdf36d14d5321043acb46d9f.json
+      efe0d4233b0b656ba9c280c6763ab33ac7eb24c06d64594bc2c6e75f9bd27aa1.json
+      f0003e38fb96bcb3a2255d8262296b95a4e89c3bd6b0b49380613c90bc93defa.json
+      f1a6b03e52fdf4d685f073116958ddaf46333c8f8b32194b886e44653fba2c86.json
+      f233381160281b71ffb9ea2591fe3de54f2028adcf909a87cca4cf24878fcd2d.json
+      f2af419e8e05782422ce5b017239749cd7e37ef7d87914f0162de68048c9bf56.json
+      f5793d2a703c415e5bec056a86483f1c3ca5749b89770ce6ab6065245d4218c4.json
+      f59ff9c158085bc7f08a033aa6b471e52c2b3b4db536d4c2612d09b818412fe5.json
+      f7be70094acf9e8f113126504aa51fdf68478cace91ecc08bb04ab287178266d.json
+      f9db2ff066150288212e7bb3e11dc5ca3836ad259aed4eb92615484ad37379f9.json
+      fae9186bb3805763c15c05676db811ee624ac309aa974d7869d0a7a0dcdbf776.json
+      fafca697838faed334a98992647a951e78a4750c44943e0489e290c11f27a38c.json
+      fb6e80ae66da4f4340240df6cc214ad34c5e91cd5827a6a4c3f04b0531af02cb.json
+      fd357df3fddc62b2e98bce5896069e5cca4fc3d56b2146d3c83c8bdb6c641364.json
+      fd61ddb1411ae2aff7efbe831d2efe30a537976b6bc39ed27c21f6041ee54efa.json
+      fe17dd82153a1b10ddd58a6db68854035a8193f2c1bf98ca0d1e0d2d7b022f60.json
+      fe3c30edebbbc08b8a3b62b5412f2534ccf371379d1e6dac174dd95b5f6078d0.json
+    stat-index.json
+  graph.html
+  graph.json
+  manifest.json
 legal/
   cgu.md
   mentions-legales.md
@@ -272,6 +507,7 @@ standards/
     security.md
     stack.md
     testing.md
+sys
 tests/
   __init__.py
   conftest.py
@@ -310,6 +546,7 @@ version: 0.1.0a1
 
 .claude/ape/ape_hook.py
 .claude/hooks/format.py
+.claude/hooks/read_guard.py
 examples/demo/catalog/__init__.py
 examples/demo/catalog/admin.py — Register demo models in the admin so you can browse the seeded data.
 examples/demo/catalog/apps.py — AppConfig for the demo catalog app.
@@ -347,4 +584,3 @@ src/django_query_optimizer/middleware/query_collector_middleware.py — QueryOpt
 src/django_query_optimizer/migrations/0001_initial.py
 src/django_query_optimizer/migrations/__init__.py
 src/django_query_optimizer/recommendations/__init__.py — Recommendations package.
-src/django_query_optimizer/recommendations/base.py — Base recommendation data class.
