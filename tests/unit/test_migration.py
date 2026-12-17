@@ -11,6 +11,6 @@ class TestInitialMigration:
 
         migration = module.Migration
         assert migration.initial is True
-        assert migration.dependencies == []
+        assert list(migration.dependencies) == []
         assert [op.name for op in migration.operations] == ["QueryLog"]
         assert migration.operations[0].options["managed"] is False
