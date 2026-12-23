@@ -1,22 +1,19 @@
 """Minimal Django settings for the django-query-optimizer demo project.
 
-Development-only configuration. It wires the optimizer in three ways:
+Development-only configuration. It wires the optimizer in two ways:
 
-1. ``django_query_optimizer.install()`` activates the ORM execute-wrapper hook.
-2. ``QueryOptimizerMiddleware`` records every HTTP request into the in-process
+1. ``QueryOptimizerMiddleware`` records every HTTP request into the in-process
    ``QueryStore`` (read by the admin dashboard).
-3. ``django_query_optimizer`` is added to ``INSTALLED_APPS`` so the
+2. ``django_query_optimizer`` is added to ``INSTALLED_APPS`` so the
    "Query Optimizer" admin dashboard appears.
 
-Never use these settings in production — both the install hook and the
-middleware add per-query overhead.
+Never use these settings in production — the middleware adds
+per-query overhead.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-
-import django_query_optimizer
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -85,6 +82,3 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
-
-# Activate the ORM query-recording hook (idempotent).
-django_query_optimizer.install()

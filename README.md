@@ -121,10 +121,7 @@ Activate in your **development** settings only:
 
 ```python
 # settings/local.py
-import django_query_optimizer
-django_query_optimizer.install()
-
-# Add the middleware (must come after SessionMiddleware)
+# The middleware captures the queries (must come after SessionMiddleware)
 MIDDLEWARE = [
     ...
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -133,8 +130,8 @@ MIDDLEWARE = [
 ]
 ```
 
-> **Warning:** Do not add `install()` or the middleware to production settings. Both add
-> overhead to every database query.
+> **Warning:** Do not add the middleware to production settings. It adds overhead to every
+> database query.
 
 ### Admin dashboard (optional)
 
@@ -320,9 +317,9 @@ import django_query_optimizer
 django_query_optimizer.install()
 ```
 
-Registers the global Django `execute_wrapper` used by `QueryCollector.register()`.
-Idempotent — safe to call multiple times. Designed for `settings/local.py` or
-`AppConfig.ready()`.
+Reserved entry point: it captures nothing on its own yet. Queries are captured by
+`QueryOptimizerMiddleware` or by a `with QueryCollector():` block.
+Idempotent — safe to call multiple times.
 
 ---
 
