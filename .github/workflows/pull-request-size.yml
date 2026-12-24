@@ -9,9 +9,4 @@ jobs:
       name: Label pull request by size
       uses: pascalgn/size-label-action@56b489b027932ec0cf60438a1a5f1a19c8fc71ff
       with:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        fail_if_xl: false
-        l_max_size: 800
-        m_max_size: 200
-        s_max_size: 50
-        xs_max_size: 20
+        sizes: '{"0":"XS","21":"S","51":"M","201":"L","801":"XL"}'
