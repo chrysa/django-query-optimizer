@@ -8,7 +8,7 @@ Public API surface:
     QueryOptimizerMiddleware    — per-request Django middleware
     QueryStore                  — in-memory store for request records
     RequestRecord               — snapshot of one request's query activity
-    install                     — activate the optimizer middleware in Django settings
+    install                     — reserved entry point, enables nothing yet
 """
 
 from __future__ import annotations
@@ -48,7 +48,10 @@ __all__ = [
 
 
 def install() -> None:
-    """Register django-query-optimizer middleware and signal handlers.
+    """Reserved entry point: it captures nothing on its own yet.
+
+    Queries are captured by ``QueryOptimizerMiddleware``, which you add to
+    ``MIDDLEWARE`` yourself, or by a ``with QueryCollector():`` block.
 
     Call this inside your Django ``AppConfig.ready()`` or at the bottom of
     ``settings.py`` during development.  Safe to call multiple times
