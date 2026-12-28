@@ -169,7 +169,7 @@ class TestQueryStoreSummaryPopulated:
         assert slow in slow_list
         assert very_slow in slow_list
 
-    def test_top_endpoints_sorted_by_request_count(self) -> None:
+    def test_top_endpoints_sorted_by_total_queries(self) -> None:
         store = QueryStore.get()
         store.push(_make_record(endpoint="/a/"))
         store.push(_make_record(endpoint="/b/"))
@@ -181,6 +181,21 @@ class TestQueryStoreSummaryPopulated:
         assert top[0]["endpoint"] == "/c/"
         assert top[0]["request_count"] == 3
         assert top[1]["endpoint"] == "/b/"
+
+    def test_costly_endpoint_ranks_above_a_popular_cheap_one(self) -> None:
+        store = QueryStore.get()
+        for _ in range(3):
+            store.push(_make_record(endpoint="/health/", query_count=1))
+        store.push(_make_record(endpoint="/report/", query_count=80))
+        store.push(_make_record(endpoint="/report/", query_count=81))
+        top = store.summary()["top_endpoints"]
+        assert [ep["endpoint"] for ep in top] == ["/report/", "/health/"]
+        assert top[0]["avg_queries"] == 80.5
+
+    def test_severities_are_listed_most_severe_first(self) -> None:
+        store = QueryStore.get()
+        store.push(_make_record(recommendations=(_make_rec(Severity.LOW), _make_rec(Severity.CRITICAL))))
+        assert list(store.summary()["recommendations_by_severity"]) == ["critical", "low"]
 
     def test_top_endpoints_max_10(self) -> None:
         store = QueryStore.get()

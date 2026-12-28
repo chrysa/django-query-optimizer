@@ -20,6 +20,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.contrib import admin
+from django.core.exceptions import PermissionDenied
 from django.db import models
 from django.template.response import TemplateResponse
 
@@ -64,7 +65,11 @@ class QueryLogAdmin(admin.ModelAdmin):
         and the 50 most recent :class:`~django_query_optimizer.store.RequestRecord`
         objects into the template context.
         """
-        from django_query_optimizer.store import QueryStore
+        from django_query_optimizer.store import MAX_REQUESTS, SLOW_REQUEST_MS, QueryStore
+
+        # The page shows source paths and SQL: staff status alone is not enough.
+        if not self.has_view_permission(request):
+            raise PermissionDenied
 
         store = QueryStore.get()
         all_records = store.all()
@@ -74,6 +79,8 @@ class QueryLogAdmin(admin.ModelAdmin):
             **self.admin_site.each_context(request),
             **store.summary(),
             "recent_records": recent_records,
+            "slow_request_ms": SLOW_REQUEST_MS,
+            "max_requests": MAX_REQUESTS,
             "title": "Query Optimizer Dashboard",
             "opts": self.model._meta,
             "app_label": self.model._meta.app_label,
