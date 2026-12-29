@@ -1,17 +1,10 @@
 ---
 name: SonarCloud Analysis
 
+# Manual only: ci.yml already runs this scan with the coverage report. Two scans of the same
+# commit overwrite each other, and the one without the report brought coverage down to 0 %.
 on:
-    push:
-        branches:
-            - main
-            - master
-            - develop
-    pull_request:
-        types:
-            - opened
-            - synchronize
-            - reopened
+    workflow_dispatch:
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
