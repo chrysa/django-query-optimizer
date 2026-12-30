@@ -5,8 +5,8 @@ pattern, both at runtime (admin dashboard) and in tests (pytest fixtures).
 
 ## What it shows
 
-- `django_query_optimizer.install()` + `QueryOptimizerMiddleware` wired into
-  development settings (`demo_project/settings.py`).
+- `QueryOptimizerMiddleware` wired into development settings
+  (`demo_project/settings.py`).
 - A `catalog` app with an N+1-prone relation (`Book` → `Author`).
 - Two views: `/books/naive/` (1 + N queries) and `/books/optimized/`
   (`select_related`, a single query).

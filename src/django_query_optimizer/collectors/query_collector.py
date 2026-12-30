@@ -140,7 +140,7 @@ class QueryCollector:
 
     @staticmethod
     def register() -> None:
-        """Register the global Django execute_wrapper (called once at bootstrap)."""
+        """Mark the collector as registered. Attaches no wrapper: ``__enter__`` does."""
         global _REGISTERED
         with _REGISTRY_LOCK:
             if _REGISTERED:
