@@ -1,5 +1,22 @@
 {% extends "admin/base_site.html" %}
-{% load i18n %}
+{% load i18n tz %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  /* Django's own variables: the page follows the light and dark admin themes. */
+  .dqo-cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .dqo-cards .module { flex: 1; min-width: 160px; margin: 0; padding: 1rem; text-align: center; }
+  .dqo-cards p { margin: 0; color: var(--body-quiet-color); }
+  .dqo-cards p.dqo-figure { font-size: 2rem; font-weight: bold; color: var(--body-fg); }
+  .dqo-scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+  .dqo-scroll table { width: 100%; }
+  .dqo-scroll code { overflow-wrap: anywhere; }
+  .dqo-mark { display: inline-block; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font-weight: bold; }
+  .dqo-issues summary { cursor: pointer; padding: 4px 0; }
+  .dqo-issues ul { margin: 4px 0; padding: 0; }
+  .dqo-issues li { list-style: none; margin: 0 0 12px; max-width: 70ch; overflow-wrap: anywhere; }
+</style>
+{% endblock %}
 
 {% block content_title %}
 <h1>{% trans "Query Optimizer Dashboard" %}</h1>
@@ -8,54 +25,48 @@
 {% block content %}
 <div id="content-main">
 
+  <p class="help">
+    {% blocktrans trimmed %}
+    Figures cover at most the last {{ max_requests }} requests handled by this server process.
+    They are lost when it restarts, and other processes keep their own.
+    {% endblocktrans %}
+  </p>
+
   {# ── Summary cards ──────────────────────────────────────────────────────── #}
-  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem;">
-
-    <div class="module" style="flex:1; min-width:160px; padding:1rem; text-align:center;">
-      <p style="font-size:2rem; font-weight:bold; margin:0;">{{ total_requests }}</p>
-      <p style="margin:0; color:#666;">{% trans "Requests captured" %}</p>
+  <div class="dqo-cards">
+    <div class="module">
+      <p class="dqo-figure">{{ total_requests }}</p>
+      <p>{% trans "Requests captured" %}</p>
     </div>
-
-    <div class="module" style="flex:1; min-width:160px; padding:1rem; text-align:center;">
-      <p style="font-size:2rem; font-weight:bold; margin:0;">{{ total_queries }}</p>
-      <p style="margin:0; color:#666;">{% trans "Total queries" %}</p>
+    <div class="module">
+      <p class="dqo-figure">{{ total_queries }}</p>
+      <p>{% trans "Total queries" %}</p>
     </div>
-
-    <div class="module" style="flex:1; min-width:160px; padding:1rem; text-align:center;">
-      <p style="font-size:2rem; font-weight:bold; margin:0;">{{ avg_queries_per_request|floatformat:1 }}</p>
-      <p style="margin:0; color:#666;">{% trans "Avg queries / request" %}</p>
+    <div class="module">
+      <p class="dqo-figure">{{ avg_queries_per_request|floatformat:1 }}</p>
+      <p>{% trans "Avg queries / request" %}</p>
     </div>
-
-    <div class="module" style="flex:1; min-width:160px; padding:1rem; text-align:center;">
-      <p style="font-size:2rem; font-weight:bold; margin:0;">{{ slow_requests|length }}</p>
-      <p style="margin:0; color:#666;">{% trans "Slow requests (≥500 ms)" %}</p>
+    <div class="module">
+      <p class="dqo-figure">{{ slow_requests|length }}</p>
+      <p>{% blocktrans with ms=slow_request_ms|floatformat:0 %}Requests with ≥ {{ ms }} ms of SQL{% endblocktrans %}</p>
     </div>
-
   </div>
 
   {# ── Recommendations by severity ────────────────────────────────────────── #}
   {% if recommendations_by_severity %}
-  <div class="module" style="margin-bottom:1.5rem;">
-    <h2>{% trans "Recommendations by severity" %}</h2>
+  <div class="module dqo-scroll" tabindex="0" role="region" aria-labelledby="dqo-severity">
+    <h2 id="dqo-severity">{% trans "Recommendations by severity" %}</h2>
     <table>
       <thead>
         <tr>
-          <th>{% trans "Severity" %}</th>
-          <th>{% trans "Count" %}</th>
+          <th scope="col">{% trans "Severity" %}</th>
+          <th scope="col">{% trans "Count" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for severity, count in recommendations_by_severity.items %}
         <tr>
-          <td>
-            {% if severity == "HIGH" or severity == "CRITICAL" %}
-              <strong style="color:#ba2121;">{{ severity }}</strong>
-            {% elif severity == "MEDIUM" %}
-              <strong style="color:#e07b39;">{{ severity }}</strong>
-            {% else %}
-              {{ severity }}
-            {% endif %}
-          </td>
+          <td>{% if severity == "critical" or severity == "high" %}<span class="dqo-mark">{{ severity }}</span>{% else %}{{ severity }}{% endif %}</td>
           <td>{{ count }}</td>
         </tr>
         {% endfor %}
@@ -65,16 +76,16 @@
   {% endif %}
 
   {# ── Top endpoints ──────────────────────────────────────────────────────── #}
-  <div class="module" style="margin-bottom:1.5rem;">
-    <h2>{% trans "Top endpoints" %}</h2>
+  <div class="module dqo-scroll" tabindex="0" role="region" aria-labelledby="dqo-endpoints">
+    <h2 id="dqo-endpoints">{% trans "Top endpoints by SQL queries" %}</h2>
     {% if top_endpoints %}
     <table>
       <thead>
         <tr>
-          <th>{% trans "Endpoint" %}</th>
-          <th>{% trans "Requests" %}</th>
-          <th>{% trans "Total queries" %}</th>
-          <th>{% trans "Avg queries / request" %}</th>
+          <th scope="col">{% trans "Endpoint" %}</th>
+          <th scope="col">{% trans "Requests" %}</th>
+          <th scope="col">{% trans "Total queries" %}</th>
+          <th scope="col">{% trans "Avg queries / request" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -83,9 +94,7 @@
           <td><code>{{ ep.endpoint }}</code></td>
           <td>{{ ep.request_count }}</td>
           <td>{{ ep.total_queries }}</td>
-          <td>
-            {% widthratio ep.total_queries ep.request_count 1 %}
-          </td>
+          <td>{{ ep.avg_queries|floatformat:1 }}</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -101,33 +110,42 @@
   </div>
 
   {# ── Recent requests ────────────────────────────────────────────────────── #}
-  <div class="module">
-    <h2>{% trans "Recent requests (last 50)" %}</h2>
+  <div class="module dqo-scroll" tabindex="0" role="region" aria-labelledby="dqo-recent">
+    <h2 id="dqo-recent">{% trans "Recent requests (last 50)" %}</h2>
     {% if recent_records %}
     <table>
       <thead>
         <tr>
-          <th>{% trans "Time (UTC)" %}</th>
-          <th>{% trans "Endpoint" %}</th>
-          <th>{% trans "Queries" %}</th>
-          <th>{% trans "Duration (ms)" %}</th>
-          <th>{% trans "Issues" %}</th>
+          <th scope="col">{% trans "Time (UTC)" %}</th>
+          <th scope="col">{% trans "Endpoint" %}</th>
+          <th scope="col">{% trans "Queries" %}</th>
+          <th scope="col">{% trans "SQL time (ms)" %}</th>
+          <th scope="col">{% trans "Issues" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for rec in recent_records %}
         <tr>
-          <td>{{ rec.timestamp|date:"H:i:s" }}</td>
+          <td>{{ rec.timestamp|utc|date:"H:i:s" }}</td>
           <td><code>{{ rec.endpoint }}</code></td>
           <td>{{ rec.query_count }}</td>
+          <td>{{ rec.total_duration_ms|floatformat:1 }}{% if rec.total_duration_ms >= slow_request_ms %} <span class="dqo-mark">{% trans "slow" %}</span>{% endif %}</td>
           <td>
-            {% if rec.total_duration_ms >= 500 %}
-              <strong style="color:#ba2121;">{{ rec.total_duration_ms|floatformat:1 }}</strong>
-            {% else %}
-              {{ rec.total_duration_ms|floatformat:1 }}
-            {% endif %}
+            {% if rec.recommendations %}
+            <details class="dqo-issues">
+              <summary>{% blocktrans count n=rec.recommendations|length %}{{ n }} issue{% plural %}{{ n }} issues{% endblocktrans %}</summary>
+              <ul>
+                {% for issue in rec.recommendations %}
+                <li>
+                  <strong>{{ issue.severity }}</strong> — {{ issue.message }}<br>
+                  {{ issue.suggestion }}
+                  {% if issue.python_file %}<br><code>{{ issue.python_file }}{% if issue.python_line %}:{{ issue.python_line|stringformat:"d" }}{% endif %}</code>{% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+            </details>
+            {% else %}{% trans "none" %}{% endif %}
           </td>
-          <td>{{ rec.recommendations|length }}</td>
         </tr>
         {% endfor %}
       </tbody>

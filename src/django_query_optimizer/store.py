@@ -32,7 +32,7 @@ from datetime import UTC, datetime
 from threading import Lock
 from typing import Any, Final
 
-from django_query_optimizer.recommendations.base import ORMRecommendation
+from django_query_optimizer.recommendations.base import ORMRecommendation, Severity
 
 MAX_REQUESTS: Final[int] = 500
 SLOW_REQUEST_MS: Final[float] = 500.0
@@ -131,8 +131,10 @@ class QueryStore:
             * ``total_queries`` — int
             * ``avg_queries_per_request`` — float
             * ``slow_requests`` — list[RequestRecord] (total_duration_ms ≥ 500)
-            * ``top_endpoints`` — list[dict] (up to 10, sorted by request count)
-            * ``recommendations_by_severity`` — dict[str, int]
+            * ``top_endpoints`` — list[dict] (up to 10, sorted by total SQL
+              queries; each has ``endpoint``, ``request_count``, ``total_queries`` and
+              ``avg_queries``)
+            * ``recommendations_by_severity`` — dict[str, int], most severe first
         """
         records = self.all()
         if not records:
@@ -155,8 +157,11 @@ class QueryStore:
             ep_data[r.endpoint]["total_queries"] += r.query_count
 
         top_endpoints = sorted(
-            [{"endpoint": ep, **data} for ep, data in ep_data.items()],
-            key=lambda x: x["request_count"],
+            [
+                {"endpoint": ep, **data, "avg_queries": data["total_queries"] / data["request_count"]}
+                for ep, data in ep_data.items()
+            ],
+            key=lambda x: x["total_queries"],
             reverse=True,
         )[:10]
 
@@ -169,5 +174,5 @@ class QueryStore:
             "avg_queries_per_request": total_queries / len(records),
             "slow_requests": slow_requests,
             "top_endpoints": top_endpoints,
-            "recommendations_by_severity": dict(sev_counts),
+            "recommendations_by_severity": {sev.value: sev_counts[sev] for sev in Severity if sev_counts[sev]},
         }
