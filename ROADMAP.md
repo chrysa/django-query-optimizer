@@ -1,7 +1,7 @@
 # Roadmap — django-query-optimizer
 
 > Transcribed from README §Roadmap and CLAUDE.md §Project State. Status tags are as declared
-> in the repo (FACT). Current version **0.1.0**, pre-alpha, unreleased on PyPI.
+> in the repo (FACT). Current version **0.1.0a1** (`pyproject.toml`), unreleased on PyPI.
 
 | Phase | Scope | Status |
 |---|---|---|

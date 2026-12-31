@@ -7,7 +7,7 @@
 
 | # | Contradiction | Evidence | Resolution |
 |---|---|---|---|
-| C-1 | Django version: README badge "django 4.2+" and classifiers `Django :: 4.2/5.0/5.1` vs runtime dependency `django>=6.0.7`. | `README.md` badge; `pyproject.toml` classifiers L24-35 & `dependencies` L38. | Manifest wins → **Django ≥ 6.0.7 required**. README badge + classifiers are stale/incorrect. Owner should update them. Already flagged in `ARCHITECTURE.md` Note 1. |
+| C-1 | Supported versions: README badges "python 3.14+" and "django 4.2+" vs `requires-python >=3.13` and `django>=5.0,<7`. | `README.md` badges; `pyproject.toml` `requires-python` and `dependencies`. | Manifest wins. README badges are stale; owner should update them. |
 | C-2 | Language on disk: chrysa standard is English-on-disk, but `ARCHITECTURE.md`, `legal/cgu.md`, `legal/mentions-legales.md` are in French. | Those files; STANDARDS (English-on-disk). | Legal docs in French may be intentional (French jurisdiction, LCEN). `ARCHITECTURE.md` in French is a likely standards drift. Owner decision. |
 | C-3 | CLAUDE.md says `tests/integration/` is "Phase 4+ (empty)", but it contains `test_packaging.py` (+`__init__.py`). | `tests/integration/`. | CLAUDE.md is stale; integration tests now exist. |
 | C-4 | CLAUDE.md `install()` docstring/description says "middleware and signal handlers", while ADR-0001 chose `execute_wrapper` explicitly over signals. | `__init__.py` install() docstring; ADR-0001. | Wording drift — "signal handlers" likely inaccurate; verify what `bootstrap()` actually registers. |

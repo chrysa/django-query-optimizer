@@ -1,21 +1,18 @@
 ---
-name: documentation-map
-description: "Procedure: Documentation map. Use when this procedure is needed."
+name: cli
+description: "Procedure: CLI. Use when this procedure is needed."
 ---
 
-Root docs (generated 2026-09-25, evidence-tagged):
+| Task | Read this skill file |
+|------|---------------------|
+| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
+| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
+| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
+| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
+| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
+| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
 
-- `README.md` — install, public API, config, testing recipe (product/overview).
-- `ARCHITECTURE.md` — purpose, stack, layout, entrypoints (French; see REVIEW C-2).
-- `REQUIREMENTS.md` — REQ-* matrix with code/test evidence and status.
-- `CONSTRAINTS.md` — runtime/build/dev-loop constraints (Py 3.14, Django ≥6.0.7, containers-only).
-- `DECISIONS.md` — ADR index; full ADRs in `docs/adr/`.
-- `TESTING.md` — test layout, `make` targets, coverage gate, `-p no:query_optimizer` caveat.
-- `SECURITY.md` — secret-scan result + attack-surface notes (owner-facing).
-- `GLOSSARY.md` — public API symbols + domain terms + related repos.
-- `ROADMAP.md` — phases 1a→5, open items.
-- `REVIEW.md` — contradictions, stale docs, documentation debt.
-- `CHANGELOG.md`, `CONTRIBUTING.md`, `AGENTS.md` — contributor/process docs.
+<!-- gitnexus:end -->
 
 
 <!-- chrysa:standards:start · managed by distribute-standards.sh · DO NOT EDIT -->
@@ -40,7 +37,7 @@ Root docs (generated 2026-09-25, evidence-tagged):
 - Branch model — `main` is production, `develop` is the workspace
 - Merge
 - One PR per issue
-- Every PR references a Shortcut story
+- Every PR references a Shortcut story — except in public open-source repos (DEC-V3-006), where a linked GitHub issue is enough; Shortcut stays the internal tracker
 - Issues and PRs are type-driven
 
 ### Architecture, decoupling & portability · `standards/rules/architecture.md`
@@ -85,6 +82,8 @@ Root docs (generated 2026-09-25, evidence-tagged):
 - Agent actions are governed
 - An AI feature is evaluated, not just shipped
 - An agent writes only where the owner owns
+- A retryable operation proves the retry has no external effects
+- A mass-mutation batch returns the explicit list of what it changed
 
 ### Security, identity & sessions · `standards/rules/security.md`
 - Per-person data implies a user account — no exceptions dressed up as simplicity
@@ -108,6 +107,14 @@ Root docs (generated 2026-09-25, evidence-tagged):
 - A cache is a correctness contract, not a sprinkle of speed
 - Quality gates
 - Error handling pattern (all automations)
+
+### Product surfaces · `standards/rules/product.md`
+- A public web surface is legally compliant, consent-respecting, and operable — before it ships
+- Setup wizard & config panel
+- A game is DRM-free and fully playable solo offline
+- Every product that is operated ships a management backoffice
+- If a user can supply a file, the product accepts an upload
+- A floating assistant where it earns its place — never as decoration
 
 ### Backend Python · `standards/rules/backend-python.md`
 - Python packaging — `pyproject.toml` is the single source of truth
@@ -136,14 +143,8 @@ Root docs (generated 2026-09-25, evidence-tagged):
 - Local dev runs the code in-container, live, in debug mode — never the production server
 - Default to dev mode when starting an app locally — any other mode only when explicitly asked
 - `.dockerignore` mandatory & exhaustive
+- Healthchecks live in the Dockerfile, and are language-agnostic and native
 - Container-runtime policy
-
-### Product surfaces · `standards/rules/product.md`
-- Setup wizard & config panel
-- A game is DRM-free and fully playable solo offline
-- Every product that is operated ships a management backoffice
-- If a user can supply a file, the product accepts an upload
-- A floating assistant where it earns its place — never as decoration
 
 ### Design system · `standards/rules/design.md`
 - Design system

@@ -1,5 +1,3 @@
-from typing import ClassVar
-
 from django.db import migrations
 
 
@@ -12,9 +10,9 @@ class Migration(migrations.Migration):
     """
 
     initial = True
-    dependencies: ClassVar[list] = []
+    dependencies = ()
 
-    operations: ClassVar[list] = [
+    operations = (
         migrations.CreateModel(
             name="QueryLog",
             fields=[],
@@ -24,4 +22,4 @@ class Migration(migrations.Migration):
                 "verbose_name_plural": "Query Optimizer",
             },
         ),
-    ]
+    )
