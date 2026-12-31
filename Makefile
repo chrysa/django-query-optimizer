@@ -19,7 +19,7 @@ MATRIX_DJANGO ?= 5.2 6.0
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-dev pre-commit pre-commit-update \
+.PHONY: help install install-dev lock-check pre-commit pre-commit-update \
         lint format format-check typecheck lint-all \
         test test-cov test-fast docker-test docker-test-matrix \
         dev \
@@ -34,10 +34,10 @@ help: ## Show available targets
 # ─── Installation ─────────────────────────────────────────────────────────────
 
 install: ## Install package dependencies (local)
-	pip install -e "."
+	uv sync --locked --no-dev
 
 install-dev: ## Install package + dev dependencies (local)
-	pip install -e ".[dev,postgres,drf]"
+	uv sync --locked --extra dev --extra postgres --extra drf
 
 # ─── Quality ──────────────────────────────────────────────────────────────────
 
@@ -127,4 +127,7 @@ clean: ## Remove build artifacts and caches
 	rm -rf .pytest_cache .mypy_cache .ruff_cache dist build $(REPORTS_DIR)
 
 # ─── CI gate ────────────────────────────────────
-ci: lint typecheck test ## Run the full local gate (lint + typecheck + test)
+lock-check: ## Check uv.lock is up to date with pyproject.toml
+	uv lock --check
+
+ci: lock-check lint typecheck test ## Run the full local gate (lint + typecheck + test)
